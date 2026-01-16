@@ -1,0 +1,432 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Classmate API",
+        "description": "API Documentation untuk aplikasi Classmate - Platform Pembelajaran Online",
+        "contact": {
+            "name": "Classmate Support",
+            "email": "admin@classmate.com"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/",
+            "description": "Local Development Server"
+        }
+    ],
+    "paths": {
+        "/account": {
+            "get": {
+                "tags": [
+                    "Account"
+                ],
+                "summary": "Halaman Akun",
+                "description": "Menampilkan halaman pengaturan akun user",
+                "operationId": "1358d367c029784a1383ff3b18913c7a",
+                "responses": {
+                    "200": {
+                        "description": "Halaman akun"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    }
+                }
+            }
+        },
+        "/account/profile": {
+            "put": {
+                "tags": [
+                    "Account"
+                ],
+                "summary": "Update Profil",
+                "description": "Memperbarui nama, telepon, dan avatar user",
+                "operationId": "ed28103364091fa902e164ee55e01ca9",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "required": [
+                                    "name"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "John Doe"
+                                    },
+                                    "phone": {
+                                        "type": "string",
+                                        "maxLength": 20,
+                                        "example": "08123456789"
+                                    },
+                                    "avatar": {
+                                        "type": "string",
+                                        "format": "binary"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "302": {
+                        "description": "Redirect dengan pesan sukses"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/account/password": {
+            "put": {
+                "tags": [
+                    "Account"
+                ],
+                "summary": "Update Password",
+                "description": "Memperbarui password user",
+                "operationId": "b5bed4f2f1647b5a80d891d6063aafa0",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "current_password",
+                                    "password",
+                                    "password_confirmation"
+                                ],
+                                "properties": {
+                                    "current_password": {
+                                        "type": "string",
+                                        "format": "password"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "minLength": 8
+                                    },
+                                    "password_confirmation": {
+                                        "type": "string",
+                                        "format": "password"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "302": {
+                        "description": "Redirect dengan pesan sukses"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/login": {
+            "get": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Form Login",
+                "description": "Menampilkan halaman form login",
+                "operationId": "559d6d342a89e8abd4973c02942355a1",
+                "responses": {
+                    "200": {
+                        "description": "Halaman login"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Login",
+                "description": "Autentikasi user dengan email dan password",
+                "operationId": "a0bad38435a32b5ad173da486ba8f59d",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "user@example.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password"
+                                    },
+                                    "remember": {
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "302": {
+                        "description": "Redirect ke home"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/logout": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Logout",
+                "description": "Logout user dan invalidate session",
+                "operationId": "fe1c1eca634ba2811908fec5e5183950",
+                "responses": {
+                    "302": {
+                        "description": "Redirect ke login"
+                    }
+                }
+            }
+        },
+        "/classroom": {
+            "post": {
+                "tags": [
+                    "Classroom"
+                ],
+                "summary": "Buat kelas baru",
+                "description": "Membuat kelas baru. Hanya untuk user dengan role teacher.",
+                "operationId": "8bb0d96994b1676dda5d6ddb8d0e4b9a",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Matematika Kelas 10"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "maxLength": 1000,
+                                        "example": "Kelas untuk materi matematika dasar"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "302": {
+                        "description": "Redirect ke halaman kelas"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/classroom/{classroom}": {
+            "get": {
+                "tags": [
+                    "Classroom"
+                ],
+                "summary": "Lihat detail kelas",
+                "description": "Menampilkan halaman detail kelas beserta posts, members, dan leaderboard",
+                "operationId": "85bf2d116d53b105626cf44597dca841",
+                "parameters": [
+                    {
+                        "name": "classroom",
+                        "in": "path",
+                        "description": "ID Kelas",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Cari post",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "search_member",
+                        "in": "query",
+                        "description": "Cari member",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "tab",
+                        "in": "query",
+                        "description": "Tab aktif",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "postingan",
+                                "anggota"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Halaman kelas"
+                    },
+                    "403": {
+                        "description": "Tidak memiliki akses"
+                    }
+                }
+            }
+        },
+        "/classroom/join": {
+            "post": {
+                "tags": [
+                    "Classroom"
+                ],
+                "summary": "Gabung ke kelas",
+                "description": "Bergabung ke kelas menggunakan kode kelas 6 karakter",
+                "operationId": "03984adc3fa043e4a66ca742e0f8364c",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "code"
+                                ],
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "maxLength": 6,
+                                        "minLength": 6,
+                                        "example": "ABC123"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "302": {
+                        "description": "Redirect ke halaman kelas"
+                    },
+                    "422": {
+                        "description": "Kode tidak valid"
+                    }
+                }
+            }
+        },
+        "/classroom/{classroom}/archive": {
+            "post": {
+                "tags": [
+                    "Classroom"
+                ],
+                "summary": "Arsipkan kelas",
+                "description": "Mengarsipkan kelas (hanya untuk guru)",
+                "operationId": "fac8cae9cf4e58c2d74277b471da6ec9",
+                "parameters": [
+                    {
+                        "name": "classroom",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "302": {
+                        "description": "Redirect ke home"
+                    },
+                    "403": {
+                        "description": "Hanya guru yang dapat mengarsipkan"
+                    }
+                }
+            }
+        },
+        "/classroom/{classroom}/unarchive": {
+            "post": {
+                "tags": [
+                    "Classroom"
+                ],
+                "summary": "Batalkan arsip kelas",
+                "description": "Mengaktifkan kembali kelas yang diarsipkan (hanya untuk guru)",
+                "operationId": "9f1590f39ab88f0aeead1d685528e402",
+                "parameters": [
+                    {
+                        "name": "classroom",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "302": {
+                        "description": "Redirect ke classroom"
+                    },
+                    "403": {
+                        "description": "Hanya guru yang dapat membatalkan arsip"
+                    }
+                }
+            }
+        },
+        "/archive": {
+            "get": {
+                "tags": [
+                    "Classroom"
+                ],
+                "summary": "Kelas yang diarsipkan",
+                "description": "Menampilkan daftar kelas yang diarsipkan",
+                "operationId": "4080e0233fb423e5c24ea639ad319aee",
+                "responses": {
+                    "200": {
+                        "description": "Halaman kelas arsip"
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Authentication",
+            "description": "Login, Register, dan Manajemen Akun"
+        },
+        {
+            "name": "Classroom",
+            "description": "Manajemen Kelas"
+        },
+        {
+            "name": "Account",
+            "description": "Pengaturan Akun"
+        }
+    ]
+}
